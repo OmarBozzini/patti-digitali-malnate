@@ -21,7 +21,7 @@ Intestazione e piè di pagina sono scritti in ogni pagina: se cambi un link del 
 ## Come aggiornare
 
 - **Calendario**: modifica `data/eventi.json`. Per aggiungere una data scrivi `"data": "2027-01-20"` e `"ora": "20:30"`; per il luogo, `"luogo"`. Gli stati possibili sono `Da organizzare`, `In preparazione`, `Confermato`, `Svolto`. Il primo incontro non ancora svolto compare come "Prossimo".
-- **Newsletter**: aggiungi i numeri in `data/newsletter.json`.
+- **Newsletter**: aggiungi i numeri in `data/newsletter.json`. L’iscrizione passa dal modulo Brevo (double opt-in): il link è in `newsletter.html`, nel pulsante “Iscriviti alla newsletter” e nel piè di pagina.
 - **Testi e link**: direttamente nei file `.html`.
 - **Colori e caratteri**: in cima a `assets/css/style.css` (variabili `--navy`, `--orange`, ...).
 
