@@ -75,7 +75,7 @@
   function formatDate(iso, ora) {
     var d = new Date(iso + "T12:00:00");
     if (isNaN(d)) return null;
-    var s = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" }).format(d);
+    var s = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
     return ora ? s + ", ore " + ora : s;
   }
 
@@ -91,7 +91,9 @@
     root.textContent = "";
     incontri.forEach(function (e) {
       var li = el("li", "agenda__row" + (e.stato === "Svolto" ? " is-done" : ""));
-      li.appendChild(el("span", "agenda__month", e.mese));
+      var month = el("span", "agenda__month", e.mese);
+      if (e.anno) month.appendChild(el("span", "agenda__year", " " + e.anno));
+      li.appendChild(month);
       li.appendChild(el("span", "agenda__title", e.titolo));
       li.appendChild(el("span", "agenda__format", e.formato));
       root.appendChild(li);
@@ -178,7 +180,7 @@
     if (!numeri.length) {
       var box = el("div", "empty");
       box.appendChild(icon("mail"));
-      box.appendChild(el("p", null, "I numeri della newsletter compariranno qui, a partire da dicembre."));
+      box.appendChild(el("p", null, "I numeri della newsletter compariranno qui, a partire da dicembre 2026."));
       root.appendChild(box);
       return;
     }

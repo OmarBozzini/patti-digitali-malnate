@@ -516,12 +516,14 @@ html:not(.js) .nav__cta { display: none; }
   border-bottom: 1px solid var(--line);
 }
 .agenda__month { font: 800 1.35rem/1.1 var(--display); color: var(--orange-deep); }
+.agenda__month { white-space: nowrap; }
+.agenda__year { font-size: 0.8em; font-weight: 700; }
 .agenda__title { font-weight: 600; color: var(--navy); }
 .agenda__format { font-size: 0.9375rem; color: var(--ink-soft); }
 .agenda__row.is-done .agenda__month,
 .agenda__row.is-done .agenda__title { color: #6b7280; }
 @media (min-width: 48rem) {
-  .agenda__row { grid-template-columns: 9rem 1fr auto; align-items: baseline; }
+  .agenda__row { grid-template-columns: 11.5rem 1fr auto; align-items: baseline; }
 }
 
 .agenda-note { display: flex; gap: 0.7rem; align-items: center; margin-top: 1.25rem; color: var(--ink-soft); }
