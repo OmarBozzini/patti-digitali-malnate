@@ -196,6 +196,7 @@ a:hover { color: var(--orange-deep); }
   text-decoration: none;
 }
 .nav__link:hover { color: var(--orange-deep); }
+.nav__link { white-space: nowrap; }
 .nav__link[aria-current="page"] {
   box-shadow: inset 0 -3px 0 var(--orange);
 }
@@ -224,7 +225,7 @@ html:not(.js) .nav__toggle { display: none; }
 html:not(.js) .nav__list { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 html:not(.js) .nav__cta { display: none; }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .brand img { height: 2.75rem; }
   .brand__place { font-size: 1.45rem; }
   .nav__toggle { display: none; }
@@ -233,7 +234,7 @@ html:not(.js) .nav__cta { display: none; }
     display: flex;
     position: static;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.25rem;
     padding: 0;
     background: none;
     border: 0;
@@ -920,3 +921,8 @@ html:not(.js) .nav__cta { display: none; }
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- Invito al percorso "Come entrare" ---------- */
+.join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.75rem 2rem; background: var(--peach-pale); border-radius: 12px; }
+.join h2 { margin: 0 0 0.35rem; color: var(--navy); }
+.join p { margin: 0; max-width: 40rem; }
