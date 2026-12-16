@@ -2,21 +2,6 @@
   "_come_si_modifica": "Un incontro per riga di lista. Per aggiungere una data scrivi \"data\": \"2027-01-20\" e \"ora\": \"20:30\". Stato: Da organizzare | In preparazione | Confermato | Svolto. La home mostra da sola il riquadro \"Prossima serata\" con il primo incontro che ha una data non ancora passata, e lo toglie il giorno dopo. Campi facoltativi: luogo, con (relatore, solo se confermato), descrizione, iscrizione (link), gratuito (true se l’iscrizione è gratuita), materiali (lista di {titolo, url}).",
   "incontri": [
     {
-      "id": "newsletter-dicembre",
-      "mese": "Dicembre",
-      "anno": 2026,
-      "titolo": "La prima newsletter",
-      "formato": "Newsletter",
-      "stato": "In preparazione",
-      "data": null,
-      "ora": null,
-      "luogo": null,
-      "con": null,
-      "descrizione": "Una mail al mese con inviti, consigli pratici e materiali.",
-      "iscrizione": "newsletter.html",
-      "materiali": []
-    },
-    {
       "id": "gennaio-prima-noi",
       "mese": "Gennaio",
       "anno": 2027,

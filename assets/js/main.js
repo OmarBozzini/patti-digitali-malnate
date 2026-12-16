@@ -226,8 +226,10 @@
       var li = el("li");
       var a = el("a", null, n.titolo);
       a.href = n.url;
-      a.target = "_blank";
-      a.rel = "noopener";
+      if (/^https?:/.test(n.url)) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
       li.appendChild(a);
       var s = el("span", null, [n.data ? formatDate(n.data) : "", n.descrizione || ""].filter(Boolean).join(" — "));
       li.appendChild(s);

@@ -1,4 +1,11 @@
 {
-  "_come_si_modifica": "Aggiungi un numero in cima alla lista: {\"titolo\": \"Dicembre 2026\", \"data\": \"2026-12-14\", \"descrizione\": \"...\", \"url\": \"https://...\"}.",
-  "numeri": []
+  "_come_si_modifica": "Aggiungi un numero in cima alla lista: {\"titolo\": \"N. 2 · Gennaio 2027\", \"data\": \"2027-01-..\", \"descrizione\": \"...\", \"url\": \"newsletter-02-gennaio-2027.html\"}. Per ogni numero si crea una pagina sul sito con il testo della newsletter (copia di newsletter-01-dicembre-2026.html).",
+  "numeri": [
+    {
+      "titolo": "N. 1 · Dicembre 2026: Prima noi, ci vediamo il 20 gennaio 2027",
+      "data": "2026-12-16",
+      "descrizione": "L’invito alla prima serata e la sfida di Natale senza telefono.",
+      "url": "newsletter-01-dicembre-2026.html"
+    }
+  ]
 }
