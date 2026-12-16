@@ -174,6 +174,43 @@
     });
   }
 
+  /* ----- Riquadro "Prossima serata" (home) ----- */
+  function renderProssima(root, incontri) {
+    var now = new Date();
+    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    var next = incontri
+      .filter(function (e) { return e.data && e.formato !== "Newsletter" && e.stato !== "Svolto" && e.data >= today; })
+      .sort(function (a, b) { return a.data < b.data ? -1 : 1; })[0];
+    if (!next) return;
+    var d = new Date(next.data + "T12:00:00");
+    if (isNaN(d)) return;
+    var set = function (k, v) {
+      var n = root.querySelector('[data-p="' + k + '"]');
+      if (n) n.textContent = v || "";
+      return n;
+    };
+    set("wday", new Intl.DateTimeFormat("it-IT", { weekday: "short" }).format(d));
+    set("day", String(d.getDate()));
+    set("month", new Intl.DateTimeFormat("it-IT", { month: "short", year: "numeric" }).format(d));
+    set("titolo", next.titolo);
+    set("quando", formatDate(next.data, next.ora));
+    set("luogo", next.luogo);
+    if (!next.luogo) root.querySelector('[data-p-row="luogo"]').remove();
+    var desc = set("descrizione", next.descrizione);
+    if (!next.descrizione && desc) desc.remove();
+    var btn = root.querySelector('[data-p="iscrizione"]');
+    if (next.iscrizione) {
+      btn.href = next.iscrizione;
+      btn.textContent = /eventbrite\./.test(next.iscrizione) ? "Iscriviti su Eventbrite" : "Iscriviti";
+      if (!/^https?:/.test(next.iscrizione)) { btn.removeAttribute("target"); btn.removeAttribute("rel"); }
+    } else {
+      btn.remove();
+    }
+    var nota = set("nota", next.gratuito ? "L’iscrizione è gratuita." : "");
+    if (!next.gratuito && nota) nota.remove();
+    root.hidden = false;
+  }
+
   /* ----- Archivio newsletter ----- */
   function renderNewsletter(root, numeri) {
     root.textContent = "";
@@ -201,9 +238,11 @@
 
   var agenda = document.querySelector("[data-agenda]");
   var timeline = document.querySelector("[data-timeline]");
-  if (agenda || timeline) {
+  var prossima = document.querySelector("[data-prossima]");
+  if (agenda || timeline || prossima) {
     load("data/eventi.json")
       .then(function (data) {
+        if (prossima) renderProssima(prossima, data.incontri);
         if (agenda) renderAgenda(agenda, data.incontri);
         if (timeline) renderTimeline(timeline, data.incontri);
       })
