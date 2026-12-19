@@ -1,5 +1,5 @@
 {
-  "_come_si_modifica": "Un incontro per riga di lista. Per aggiungere una data scrivi \"data\": \"2027-01-20\" e \"ora\": \"20:30\". Stato: Da organizzare | In preparazione | Confermato | Svolto. La home mostra da sola il riquadro \"Prossima serata\" con il primo incontro che ha una data non ancora passata, e lo toglie il giorno dopo. Campi facoltativi: luogo, con (relatore, solo se confermato), descrizione, iscrizione (link), gratuito (true se l’iscrizione è gratuita), materiali (lista di {titolo, url}).",
+  "_come_si_modifica": "Un incontro per riga di lista. Per aggiungere una data scrivi \"data\": \"2027-01-20\" e \"ora\": \"20:30\". Stato: Da organizzare | In preparazione | Confermato | Svolto. La home mostra da sola il riquadro \"Prossima serata\" con il primo incontro che ha una data non ancora passata, e lo toglie il giorno dopo. Campi facoltativi: luogo, con (relatore, solo se confermato), descrizione, iscrizione (link), gratuito (true se l’iscrizione è gratuita), materiali (lista di {titolo, url}), pagina (la pagina della serata sul sito, es. serata-gennaio-2027.html: dal calendario e dalla home si apre da lì).",
   "incontri": [
     {
       "id": "gennaio-prima-noi",
@@ -15,6 +15,7 @@
       "descrizione": "I figli imparano più da quello che facciamo che da quello che diciamo. Un mini-test sulle nostre abitudini con il telefono e un confronto in piccoli gruppi, per uscire con un piccolo patto di famiglia.",
       "iscrizione": "https://www.eventbrite.it/e/2005226054107",
       "gratuito": true,
+      "pagina": "serata-gennaio-2027.html",
       "materiali": []
     },
     {

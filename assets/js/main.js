@@ -79,6 +79,11 @@
     return ora ? s + ", ore " + ora : s;
   }
 
+  function oggi() {
+    var now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  }
+
   function statusPill(stato) {
     if (stato === "Svolto") return el("span", "pill pill--done", "Svolto");
     if (stato === "Confermato") return el("span", "pill pill--ok", "Confermato");
@@ -94,7 +99,15 @@
       var month = el("span", "agenda__month", e.mese);
       if (e.anno) month.appendChild(el("span", "agenda__year", " " + e.anno));
       li.appendChild(month);
-      li.appendChild(el("span", "agenda__title", e.titolo));
+      var t = el("span", "agenda__title");
+      if (e.pagina) {
+        var ta = el("a", null, e.titolo);
+        ta.href = e.pagina;
+        t.appendChild(ta);
+      } else {
+        t.textContent = e.titolo;
+      }
+      li.appendChild(t);
       li.appendChild(el("span", "agenda__format", e.formato));
       root.appendChild(li);
     });
@@ -160,6 +173,11 @@
         }
         actions.appendChild(a);
       }
+      if (e.pagina) {
+        var pg = el("a", "btn btn--ghost", done ? "Materiali e resoconto" : "Programma della serata");
+        pg.href = e.pagina;
+        actions.appendChild(pg);
+      }
       (e.materiali || []).forEach(function (mt) {
         var b = el("a", "btn btn--ghost", mt.titolo);
         b.href = mt.url;
@@ -176,8 +194,7 @@
 
   /* ----- Riquadro "Prossima serata" (home) ----- */
   function renderProssima(root, incontri) {
-    var now = new Date();
-    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    var today = oggi();
     var next = incontri
       .filter(function (e) { return e.data && e.formato !== "Newsletter" && e.stato !== "Svolto" && e.data >= today; })
       .sort(function (a, b) { return a.data < b.data ? -1 : 1; })[0];
@@ -205,6 +222,11 @@
       if (!/^https?:/.test(next.iscrizione)) { btn.removeAttribute("target"); btn.removeAttribute("rel"); }
     } else {
       btn.remove();
+    }
+    var pag = root.querySelector('[data-p="pagina"]');
+    if (pag) {
+      if (next.pagina) pag.href = next.pagina;
+      else pag.remove();
     }
     var nota = set("nota", next.gratuito ? "L’iscrizione è gratuita." : "");
     if (!next.gratuito && nota) nota.remove();
@@ -236,6 +258,27 @@
       ul.appendChild(li);
     });
     root.appendChild(ul);
+  }
+
+  /* ----- Pagina di una serata: parti "prima" e "dopo" ----- */
+  var serata = document.querySelector("[data-serata]");
+  if (serata) {
+    var anteprima = /[?&]anteprima=dopo\b/.test(location.search);
+    var dopo = anteprima || oggi() > serata.getAttribute("data-serata");
+    if (dopo) {
+      serata.querySelectorAll("[data-prima]").forEach(function (n) { n.hidden = true; });
+      serata.querySelectorAll("[data-dopo]").forEach(function (n) { n.hidden = false; });
+      var vuote = serata.querySelectorAll("[data-vuota]");
+      var piene = serata.querySelectorAll("[data-dopo] section:not([data-vuota]):not([data-in-arrivo])");
+      if (anteprima) {
+        serata.querySelector("[data-anteprima]").hidden = false;
+      } else {
+        vuote.forEach(function (n) { n.hidden = true; });
+        if (!piene.length) serata.querySelector("[data-in-arrivo]").hidden = false;
+        var mat = document.getElementById("materiali");
+        if (!mat || mat.hidden) serata.querySelectorAll('a[href="#materiali"]').forEach(function (a) { a.remove(); });
+      }
+    }
   }
 
   var agenda = document.querySelector("[data-agenda]");

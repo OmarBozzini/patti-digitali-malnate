@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prima noi: l’esempio degli adulti · Serata del 20 gennaio 2027 · Patti Digitali Malnate</title>
+<meta name="description" content="Prima noi: l’esempio degli adulti. Serata per genitori del Patto Digitale di Malnate, mercoledì 20 gennaio 2027 alle 20:30 in Sala Consiliare: programma, informazioni e, dopo la serata, materiali e risultati.">
+<meta name="theme-color" content="#13294b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Patti Digitali Malnate">
+<meta property="og:title" content="Prima noi: l’esempio degli adulti · Serata del 20 gennaio 2027 · Patti Digitali Malnate">
+<meta property="og:description" content="Prima noi: l’esempio degli adulti. Serata per genitori del Patto Digitale di Malnate, mercoledì 20 gennaio 2027 alle 20:30 in Sala Consiliare: programma, informazioni e, dopo la serata, materiali e risultati.">
+<meta property="og:image" content="https://pattidigitalimalnate.netlify.app/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="brand" href="index.html" aria-label="Patti Digitali Malnate, pagina iniziale"><img src="assets/img/logo-patti-digitali.webp" alt="" width="402" height="160"><span class="brand__place">Malnate</span></a>
+    <nav class="nav" aria-label="Menu principale" data-open="false">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="nav__toggle-label">Menu</span></button>
+      <ul class="nav__list" id="menu">
+        <li><a class="nav__link" href="il-patto.html">Il Patto</a></li><li><a class="nav__link" href="onboarding.html">Come entrare</a></li><li><a class="nav__link" href="calendario.html" aria-current="page">Calendario</a></li><li><a class="nav__link" href="materiali.html">Materiali</a></li><li><a class="nav__link" href="chi-siamo.html">Chi siamo</a></li>
+        <li class="nav__cta"><a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto</a></li>
+        <li class="nav__cta"><a class="btn btn--primary" href="newsletter.html">Iscriviti alla newsletter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenuto">
+<!--
+  PAGINA DI UNA SERATA. Per una nuova serata: copia questo file (serata-mese-anno.html),
+  cambia data-serata qui sotto, i testi "prima" e "dopo", e in data/eventi.json scrivi "pagina".
+  Prima della serata la pagina mostra solo le parti data-prima.
+  Dal giorno dopo mostra le parti data-dopo, ma solo quelle SENZA data-vuota:
+  quando una sezione è pronta, togli data-vuota. Finché sono tutte vuote compare "Resoconto in arrivo".
+  Anteprima del "dopo" con i testi di esempio: aggiungi ?anteprima=dopo all'indirizzo.
+  Niente foto di persone o bambini. Sondaggi: solo numeri complessivi, mai risposte singole.
+-->
+<div data-serata="2027-01-20">
+
+<p class="anteprima-bar" data-anteprima hidden>Anteprima: così apparirà la pagina dopo la serata. I contenuti in questa vista sono solo esempi.</p>
+
+<section class="page-head rings">
+  <div class="container">
+    <p class="prossima__kicker"><a href="calendario.html">Serate per genitori</a> · Gennaio 2027</p>
+    <h1>Prima noi: l’esempio degli adulti</h1>
+    <p class="lead">I figli imparano più da quello che facciamo che da quello che diciamo. Una serata per guardare alle nostre abitudini con il telefono, a piccoli tavoli tra genitori, e portare a casa un piccolo patto di famiglia.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container stack">
+    <article class="prossima">
+      <div class="prossima__date" aria-hidden="true"><span class="prossima__wday">mer</span><span class="prossima__day">20</span><span class="prossima__month">gen 2027</span></div>
+      <div class="prossima__body">
+        <p class="prossima__kicker" data-prima>Prossima serata</p>
+        <p class="prossima__kicker" data-dopo hidden>Serata svolta</p>
+        <ul class="meta">
+          <li><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Mercoledì 20 gennaio 2027, dalle 20:30 alle 22:00 circa</span></li>
+          <li><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Sala Consiliare, via Arnaldo de Mohr 1, Malnate (VA) · <a href="https://www.google.com/maps/search/?api=1&amp;query=Sala+Consiliare+via+Arnaldo+de+Mohr+1+Malnate" target="_blank" rel="noopener">Come arrivare</a></span></li>
+          <li><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Per genitori e nonni di bambini e ragazzi da 0 a 14 anni</span></li>
+        </ul>
+        <div class="btn-row" data-prima>
+          <a class="btn btn--primary" href="https://www.eventbrite.it/e/2005226054107" target="_blank" rel="noopener">Iscriviti su Eventbrite</a>
+          <a class="btn btn--ghost" href="calendario.html">Le altre serate</a>
+        </div>
+        <p class="hint" data-prima>Ingresso gratuito. L’iscrizione ci aiuta a organizzare i tavoli.</p>
+        <div class="btn-row" data-dopo hidden>
+          <a class="btn btn--primary" href="#materiali">Materiali della serata</a>
+          <a class="btn btn--ghost" href="calendario.html">Le prossime serate</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PRIMA DELLA SERATA ================= -->
+<div data-prima>
+<section class="section section--tight">
+  <div class="container stack">
+    <div class="sub">
+      <h2>Cosa faremo</h2>
+      <p class="lead">Niente prediche e nessuna competenza tecnica: solo un confronto tra famiglie. È il tema più votato nel sondaggio di ottobre 2026.</p>
+    </div>
+    <ol class="scaletta">
+      <li><span class="scaletta__ora">20:30</span><span><strong>Accoglienza.</strong> Ci si registra all’ingresso e si prende posto.</span></li>
+      <li><span class="scaletta__ora">20:40</span><span><strong>Perché i figli imparano dal nostro esempio.</strong> Una breve introduzione, con quello che ci avete detto nel sondaggio.</span></li>
+      <li><span class="scaletta__ora">20:50</span><span><strong>Mini-test:</strong> quanto tempo passo al telefono davanti ai miei figli? Il foglio resta a te, non lo ritiriamo.</span></li>
+      <li><span class="scaletta__ora">21:00</span><span><strong>Telefoni nella cesta e confronto a piccoli tavoli,</strong> 6–8 genitori con un facilitatore e tre schede di lavoro.</span></li>
+      <li><span class="scaletta__ora">21:35</span><span><strong>Una proposta per tavolo,</strong> letta a tutti.</span></li>
+      <li><span class="scaletta__ora">21:50</span><span><strong>Il cartoncino “Il nostro patto di famiglia”</strong> da portare a casa, e i saluti.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="paths">
+      <div class="path path--info">
+        <h3>Cosa portare</h3>
+        <ul class="path__list">
+          <li><span><strong>Il tuo telefono:</strong> serve per il mini-test. Poi finisce nella cesta fino alla fine dei tavoli.</span></li>
+          <li><span><strong>Una domanda o una situazione</strong> che vorresti portare al tavolo, se ne hai una.</span></li>
+        </ul>
+      </div>
+      <div class="path path--help">
+        <h3>Se vieni con i bambini</h3>
+        <p>Stiamo valutando un’attività per i bambini durante la serata. Se pensi di portarli, indicalo nel modulo di iscrizione: lo confermeremo qui entro metà gennaio 2027.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= DOPO LA SERATA ================= -->
+<div data-dopo hidden>
+
+<section class="section section--tight" data-in-arrivo hidden>
+  <div class="container">
+    <div class="empty"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg><p>Grazie a chi è venuto! Il resoconto, i materiali e i risultati del sondaggio arriveranno qui nei prossimi giorni. Per riceverli, <a href="newsletter.html">iscriviti alla newsletter</a>.</p></div>
+  </div>
+</section>
+
+<!-- Com'è andata: togli data-vuota quando il testo è pronto -->
+<section class="section section--tight" data-vuota>
+  <div class="container"><div class="prose">
+    <h2>Com’è andata</h2>
+    <p><em>Esempio:</em> Mercoledì 20 gennaio 2027 eravamo in 42 genitori, divisi in 6 tavoli. Abbiamo fatto il mini-test, lasciato i telefoni nella cesta e parlato delle nostre abitudini con lo schermo. Qui vanno 3–5 righe di resoconto, scritte entro pochi giorni dalla serata.</p>
+  </div></div>
+</section>
+
+<!-- Cosa è emerso: le proposte dei tavoli, senza nomi di persone o famiglie -->
+<section class="section section--tight" data-vuota>
+  <div class="container stack">
+    <div class="sub"><h2>Cosa è emerso</h2><p class="lead">Le proposte dei tavoli, così come le hanno lette i portavoce.</p></div>
+    <ol class="passi">
+      <li class="passo"><h3><em>Esempio:</em> telefono fuori dalla tavola</h3><p>A cena il telefono resta in un’altra stanza, adulti compresi.</p></li>
+      <li class="passo"><h3><em>Esempio:</em> una regola comune tra famiglie della stessa classe</h3><p>Accordarsi tra genitori sull’età del primo smartphone.</p></li>
+      <li class="passo"><h3><em>Esempio:</em> un pomeriggio offline al mese</h3><p>Un’attività insieme, senza schermi, organizzata dal gruppo del Patto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Risultati dei sondaggi: solo numeri complessivi. --v = percentuale della barra (0-100) -->
+<section class="section section--tight section--white" data-vuota>
+  <div class="container stack">
+    <div class="sub"><h2>I risultati del sondaggio</h2><p class="lead"><em>Esempio:</em> 30 genitori hanno risposto al modulo di fine serata. Mostriamo solo numeri complessivi, mai le risposte dei singoli.</p></div>
+    <div class="survey">
+      <div class="sub">
+        <h3>Com’è andata la serata?</h3>
+        <div class="bars">
+            <div class="bar"><div class="bar__head"><span>5 · molto utile</span><b>18</b></div><div class="bar__track"><span class="bar__fill" style="--v:60"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>4</span><b>9</b></div><div class="bar__track"><span class="bar__fill" style="--v:30"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>3</span><b>3</b></div><div class="bar__track"><span class="bar__fill" style="--v:10"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>1–2 · poco utile</span><b>0</b></div><div class="bar__track"><span class="bar__fill" style="--v:0"></span></div></div>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>I temi che volete per i prossimi mesi</h3>
+        <div class="bars bars--orange">
+            <div class="bar"><div class="bar__head"><span>Il primo smartphone</span><b>20</b></div><div class="bar__track"><span class="bar__fill" style="--v:66.7"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>Social e chat di classe</span><b>17</b></div><div class="bar__track"><span class="bar__fill" style="--v:56.7"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>Videogiochi</span><b>11</b></div><div class="bar__track"><span class="bar__fill" style="--v:36.7"></span></div></div>
+            <div class="bar"><div class="bar__head"><span>Intelligenza artificiale</span><b>6</b></div><div class="bar__track"><span class="bar__fill" style="--v:20"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Materiali: metti i PDF in assets/serate/2027-01/ e aggiorna i link -->
+<section class="section section--tight" id="materiali" data-vuota>
+  <div class="container stack">
+    <div class="sub"><h2>Materiali della serata</h2><p class="lead">Da scaricare, stampare e usare a casa, anche se non c’eri.</p></div>
+    <div class="res-grid">
+        <a class="resource" href="assets/serate/2027-01/slide-prima-noi.pdf" download>
+          <span class="resource__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
+          <span><span class="resource__title">Le slide della serata</span><span class="resource__desc" style="display:block">PDF, con i dati del sondaggio di ottobre 2026.</span></span>
+          <span class="resource__go"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+        </a>
+        <a class="resource resource--sky" href="assets/serate/2027-01/mini-test.pdf" download>
+          <span class="resource__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
+          <span><span class="resource__title">Il mini-test</span><span class="resource__desc" style="display:block">Quanto tempo passo al telefono? Da rifare tra qualche mese.</span></span>
+          <span class="resource__go"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+        </a>
+        <a class="resource" href="assets/serate/2027-01/schede.pdf" download>
+          <span class="resource__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
+          <span><span class="resource__title">Le tre schede dei tavoli</span><span class="resource__desc" style="display:block">Le domande che ci siamo fatti, da usare anche in famiglia.</span></span>
+          <span class="resource__go"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+        </a>
+        <a class="resource resource--sky" href="assets/serate/2027-01/patto-di-famiglia.pdf" download>
+          <span class="resource__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
+          <span><span class="resource__title">Il cartoncino “Il nostro patto di famiglia”</span><span class="resource__desc" style="display:block">Da stampare, compilare insieme e appendere in casa.</span></span>
+          <span class="resource__go"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</div>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="join">
+      <div>
+        <h2>Non perderti le prossime serate</h2>
+        <p>Circa un’email al mese con inviti, consigli pratici e i materiali delle serate. Gratis, e ti disiscrivi quando vuoi.</p>
+      </div>
+      <a class="btn btn--primary" href="newsletter.html">Iscriviti alla newsletter</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="partners">
+      <img src="assets/img/logo-patti-digitali.webp" alt="Patti Digitali" width="402" height="160">
+      <img class="is-tall" src="assets/img/logo-comune-malnate.webp" alt="Città di Malnate, Provincia di Varese" width="177" height="168">
+      <img src="assets/img/logo-patto-educativo.webp" alt="Patto Educativo di Comunità di Malnate" width="229" height="140">
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h2>Patto Digitale Città di Malnate</h2>
+        <p>Con il Comune di Malnate e il Patto Educativo di Comunità.</p>
+        <p style="margin-top:.6rem"><a href="mailto:pattidigitalimalnate@gmail.com">pattidigitalimalnate@gmail.com</a></p>
+      </div>
+      <div>
+        <h2>Nel sito</h2>
+        <ul><li><a href="index.html">Home</a></li><li><a href="il-patto.html">Il Patto</a></li><li><a href="onboarding.html">Come entrare</a></li><li><a href="calendario.html">Calendario</a></li><li><a href="materiali.html">Materiali</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="chi-siamo.html">Chi siamo</a></li></ul>
+      </div>
+      <div>
+        <h2>Fuori dal sito</h2>
+        <ul>
+          <li><a href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto su pattidigitali.it</a></li>
+          <li><a href="https://7d65d991.sibforms.com/serve/MUIFAF7ac-OG6kqBdjXe7EbwP5tvYq8iGgi-CvtFjI_cW3Z-lWEgfK3RszgMRsmhCvnk0Q7XuxNsGS5kGpLwawcpYi8QA86anVMP5PgO2A0QMBRFkXC3NWIs2rwSdCNMC8J7COqzOw3nyKwnHEUyP2MsxseKd0iWTjmXq5wtCqzr0lWZTLEcAuhKynLEq3ddKYChaNB797UY0pnnZQ==" target="_blank" rel="noopener">Modulo di iscrizione alla newsletter</a></li>
+          <li><a href="https://pattidigitali.it" target="_blank" rel="noopener">Rete nazionale dei Patti Digitali</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">Questo sito non usa cookie. Conta le visite in forma anonima, senza tracciare le persone. Sito dei genitori del Patto Digitale di Malnate.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ Sito statico (HTML, CSS e un po' di JavaScript), senza strumenti di build. Pensa
 | `calendario.html` | Incontri mese per mese |
 | `materiali.html` | Guide, manifesti, libri, siti utili, 5 passi verso il primo smartphone |
 | `newsletter.html` | Iscrizione e archivio dei numeri |
+| `serata-gennaio-2027.html` | Pagina della serata di gennaio 2027: programma prima, resoconto e materiali dopo |
 | `chi-siamo.html` | La nostra strada, sondaggio, contatti |
 | `404.html` | Pagina non trovata |
 
@@ -21,6 +22,7 @@ Intestazione e piè di pagina sono scritti in ogni pagina: se cambi un link del 
 ## Come aggiornare
 
 - **Calendario**: modifica `data/eventi.json`. Per aggiungere una data scrivi `"data": "2027-01-20"` e `"ora": "20:30"`; per il luogo, `"luogo"`. Gli stati possibili sono `Da organizzare`, `In preparazione`, `Confermato`, `Svolto`. Il primo incontro non ancora svolto compare come "Prossimo".
+- **Pagina di una serata**: copia `serata-gennaio-2027.html` in `serata-mese-anno.html`, cambia `data-serata` e i testi, e in `data/eventi.json` scrivi `"pagina"`. Fino al giorno della serata la pagina mostra il programma e l’iscrizione; dal giorno dopo mostra le sezioni del “dopo” (Com’è andata, Cosa è emerso, Risultati del sondaggio, Materiali), ma solo quelle da cui hai tolto `data-vuota`. Anteprima del “dopo”: aggiungi `?anteprima=dopo` all’indirizzo. I PDF dei materiali vanno in `assets/serate/AAAA-MM/`. Sondaggi: solo numeri complessivi.
 - **Newsletter**: aggiungi i numeri in `data/newsletter.json`. L’iscrizione passa dal modulo Brevo (double opt-in): il link è in `newsletter.html`, nel pulsante “Iscriviti alla newsletter” e nel piè di pagina.
 - **Testi e link**: direttamente nei file `.html`.
 - **Colori e caratteri**: in cima a `assets/css/style.css` (variabili `--navy`, `--orange`, ...).
