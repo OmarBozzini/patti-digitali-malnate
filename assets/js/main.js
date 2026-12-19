@@ -26,6 +26,7 @@
   /* ----- Utilità ----- */
   var SVGNS = "http://www.w3.org/2000/svg";
   var ICONS = {
+    archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -233,6 +234,67 @@
     root.hidden = false;
   }
 
+  /* ----- Archivio delle serate (Materiali) ----- */
+  function annoScolastico(iso) {
+    var y = parseInt(iso.slice(0, 4), 10);
+    var m = parseInt(iso.slice(5, 7), 10);
+    return m >= 9 ? y + "–" + (y + 1) : (y - 1) + "–" + y;
+  }
+
+  function renderArchivio(root, data) {
+    root.textContent = "";
+    var tutte = (data.incontri || []).concat(data.archivio || []);
+    var svolte = tutte
+      .filter(function (e) { return e.stato === "Svolto" && e.pagina && e.data; })
+      .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+    if (!svolte.length) {
+      var box = el("div", "empty");
+      box.appendChild(icon("archive"));
+      var p = el("p", null, "Dopo ogni serata trovi qui la sua pagina, con il resoconto e i materiali da scaricare.");
+      var prossima = tutte.filter(function (e) { return e.pagina && e.data && e.stato !== "Svolto"; })
+        .sort(function (a, b) { return a.data < b.data ? -1 : 1; })[0];
+      if (prossima) {
+        p.appendChild(document.createTextNode(" La prima: "));
+        var a = el("a", null, prossima.titolo);
+        a.href = prossima.pagina;
+        p.appendChild(a);
+        p.appendChild(document.createTextNode(", " + formatDate(prossima.data) + "."));
+      }
+      box.appendChild(p);
+      root.appendChild(box);
+      return;
+    }
+    var wrap = el("div", "archivio");
+    var gruppo = null, grid = null;
+    svolte.forEach(function (e) {
+      var anno = annoScolastico(e.data);
+      if (anno !== gruppo) {
+        gruppo = anno;
+        var g = el("div");
+        g.appendChild(el("h3", "archivio__anno", "Anno " + anno));
+        grid = el("div", "res-grid res-grid--3");
+        g.appendChild(grid);
+        wrap.appendChild(g);
+      }
+      var card = el("a", "resource");
+      card.href = e.pagina;
+      var ic = el("span", "resource__icon");
+      ic.appendChild(icon("calendar"));
+      card.appendChild(ic);
+      var txt = el("span");
+      txt.appendChild(el("span", "resource__title", e.titolo));
+      var d = el("span", "resource__desc", formatDate(e.data));
+      d.style.display = "block";
+      txt.appendChild(d);
+      card.appendChild(txt);
+      var go = el("span", "resource__go");
+      go.appendChild(icon("arrow", true));
+      card.appendChild(go);
+      grid.appendChild(card);
+    });
+    root.appendChild(wrap);
+  }
+
   /* ----- Archivio newsletter ----- */
   function renderNewsletter(root, numeri) {
     root.textContent = "";
@@ -284,16 +346,19 @@
   var agenda = document.querySelector("[data-agenda]");
   var timeline = document.querySelector("[data-timeline]");
   var prossima = document.querySelector("[data-prossima]");
-  if (agenda || timeline || prossima) {
+  var archivio = document.querySelector("[data-archivio]");
+  if (agenda || timeline || prossima || archivio) {
     load("data/eventi.json")
       .then(function (data) {
         if (prossima) renderProssima(prossima, data.incontri);
         if (agenda) renderAgenda(agenda, data.incontri);
         if (timeline) renderTimeline(timeline, data.incontri);
+        if (archivio) renderArchivio(archivio, data);
       })
       .catch(function () {
         if (agenda) fail(agenda, "il calendario");
         if (timeline) fail(timeline, "il calendario");
+        if (archivio) fail(archivio, "l’archivio delle serate");
       });
   }
 

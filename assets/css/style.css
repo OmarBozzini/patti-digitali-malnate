@@ -990,3 +990,8 @@ html:not(.js) .nav__cta { display: none; }
   .serata-head__grid { grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
   .serata-head__img { order: 0; width: 15rem; padding: 1rem; }
 }
+
+/* Archivio delle serate (pagina Materiali) */
+#serate { scroll-margin-top: 6rem; }
+.archivio { display: grid; gap: 1.75rem; }
+.archivio__anno { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
