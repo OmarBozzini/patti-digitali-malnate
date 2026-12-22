@@ -297,7 +297,23 @@ html:not(.js) .nav__cta { display: none; }
 .hero__partners img:first-child { height: 5rem; }
 @media (min-width: 60rem) {
   .hero { padding-block: 4.5rem 5rem; }
-  .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; }
+  .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 1.4rem 3rem; }
+  /* Su computer: testo e loghi a sinistra, cerchio a destra, prossima serata sotto a tutta larghezza. */
+  .hero__text { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero__partners { grid-column: 1; grid-row: 2; align-self: start; }
+  .hero__grid .rete { grid-column: 2; grid-row: 1 / 3; }
+  .hero .prossima-wrap { grid-column: 1 / -1; grid-row: 3; margin-top: 3.5rem; }
+}
+
+/* Su telefono la prossima serata entra sopra i loghi quando arrivano i dati: fino ad allora
+   loghi e cerchio restano nascosti, così non saltano. Dopo 3 secondi compaiono comunque. */
+@media (max-width: 59.99rem) {
+  .js .hero[data-attesa] .hero__partners,
+  .js .hero[data-attesa] .rete { animation: attesa 3s step-end; }
+}
+@keyframes attesa {
+  from { visibility: hidden; }
+  to { visibility: visible; }
 }
 
 /* La rete: cinque attori attorno a un solo messaggio. */

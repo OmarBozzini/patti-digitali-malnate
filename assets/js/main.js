@@ -347,6 +347,10 @@
   var timeline = document.querySelector("[data-timeline]");
   var prossima = document.querySelector("[data-prossima]");
   var archivio = document.querySelector("[data-archivio]");
+  var fineAttesa = function () {
+    var hero = document.querySelector("[data-attesa]");
+    if (hero) hero.removeAttribute("data-attesa");
+  };
   if (agenda || timeline || prossima || archivio) {
     load("data/eventi.json")
       .then(function (data) {
@@ -354,8 +358,10 @@
         if (agenda) renderAgenda(agenda, data.incontri);
         if (timeline) renderTimeline(timeline, data.incontri);
         if (archivio) renderArchivio(archivio, data);
+        fineAttesa();
       })
       .catch(function () {
+        fineAttesa();
         if (agenda) fail(agenda, "il calendario");
         if (timeline) fail(timeline, "il calendario");
         if (archivio) fail(archivio, "l’archivio delle serate");
