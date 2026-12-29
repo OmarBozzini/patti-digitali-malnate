@@ -220,12 +220,16 @@
     });
   }
 
-  /* ----- Riquadro "Prossima serata" (home) ----- */
-  function renderProssima(root, incontri) {
+  function prossimaSerata(incontri) {
     var today = oggi();
-    var next = incontri
+    return incontri
       .filter(function (e) { return e.data && e.formato !== "Newsletter" && e.stato !== "Svolto" && e.data >= today; })
       .sort(function (a, b) { return a.data < b.data ? -1 : 1; })[0];
+  }
+
+  /* ----- Riquadro "Prossima serata" (home) ----- */
+  function renderProssima(root, incontri) {
+    var next = prossimaSerata(incontri);
     if (!next) return;
     var d = new Date(next.data + "T12:00:00");
     if (isNaN(d)) return;
@@ -258,6 +262,26 @@
     }
     var nota = set("nota", next.gratuito ? "L’iscrizione è gratuita." : "");
     if (!next.gratuito && nota) nota.remove();
+    root.hidden = false;
+  }
+
+  /* ----- Invito alla prossima serata (pagine per età, patto di famiglia): sparisce da solo dopo la data ----- */
+  function renderInvito(root, incontri) {
+    var e = prossimaSerata(incontri);
+    if (!e) return;
+    var t = el("div");
+    t.appendChild(el("h2", null, "Parliamone di persona"));
+    t.appendChild(el("p", null, "“" + e.titolo + "”: " + formatDate(e.data, e.ora) + (e.luogo ? ", " + e.luogo : "") + "." + (e.gratuito ? " Ingresso gratuito." : "")));
+    root.appendChild(t);
+    var r = el("div", "btn-row");
+    [[e.iscrizione, "Iscriviti", "btn btn--primary"], [e.pagina, "Programma", "btn btn--ghost"]].forEach(function (b) {
+      if (!b[0]) return;
+      var a = el("a", b[2], b[1]);
+      a.href = b[0];
+      if (/^https?:/.test(b[0])) { a.target = "_blank"; a.rel = "noopener"; }
+      r.appendChild(a);
+    });
+    root.appendChild(r);
     root.hidden = false;
   }
 
@@ -375,13 +399,15 @@
   var prossima = document.querySelector("[data-prossima]");
   var archivio = document.querySelector("[data-archivio]");
   var fineAttesa = function () {
-    var hero = document.querySelector("[data-attesa]");
-    if (hero) hero.removeAttribute("data-attesa");
+    var attesa = document.querySelector("[data-attesa]");
+    if (attesa) attesa.removeAttribute("data-attesa");
   };
-  if (agenda || timeline || prossima || archivio) {
+  var invito = document.querySelector("[data-invito]");
+  if (agenda || timeline || prossima || archivio || invito) {
     load("data/eventi.json")
       .then(function (data) {
         if (prossima) renderProssima(prossima, data.incontri);
+        if (invito) renderInvito(invito, data.incontri);
         if (agenda) renderAgenda(agenda, data.incontri);
         if (timeline) renderTimeline(timeline, data.incontri);
         if (archivio) renderArchivio(archivio, data);

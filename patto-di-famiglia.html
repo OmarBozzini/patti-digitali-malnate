@@ -40,12 +40,12 @@
 </header>
 <main id="contenuto">
 
-<section class="page-head rings eta-head">
+<section class="page-head rings eta-head eta-head--corta">
   <div class="container eta-head__grid">
     <div class="eta-head__text">
       <h1>Il nostro patto di famiglia</h1>
-      <p class="lead">Sedetevi insieme, scegliete poche regole e firmatele tutti, adulti compresi. Poi stampate il foglio e appendetelo dove lo vedete ogni giorno.</p>
-      <p class="riservato">Quello che scrivete resta sul vostro dispositivo: non lo vediamo e non lo salviamo.</p>
+      <p class="lead">Scegliete insieme poche regole e firmatele tutti, adulti compresi. Poi stampate il foglio e appendetelo in casa.</p>
+      <p class="riservato">Quello che scrivete resta solo su questo telefono o computer: noi non lo vediamo.</p>
     </div>
     <div class="eta-head__img"><img src="assets/img/eta/patto.svg" alt="" width="240" height="240"></div>
   </div>
@@ -55,47 +55,60 @@
   <div class="container patto" data-patto>
     <form class="patto__form" id="patto-form" autocomplete="off">
       <fieldset>
+        <legend>Quanti anni hanno i vostri figli?</legend>
+        <div class="eta-chips"><label class="scelta"><input type="checkbox" name="eta" value="0-3"><span>0–3 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="3-6"><span>3–6 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="6-10"><span>6–10 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="11-13"><span>11–13 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="14"><span>14 anni e più</span></label></div>
+        <p class="campo__nota" data-nota-eta hidden>Le regole del Patto per queste età sono già sul foglio. Togliete quelle che non vi servono.</p>
+        <div class="regole-eta" data-regole="0-3" data-nome="0–3 anni" hidden><p class="regole-eta__t">0–3 anni</p><label class="scelta"><input type="checkbox" name="regola" value="0-3|Niente schermi, nemmeno a tavola o per calmarsi" checked><span>Niente schermi, nemmeno a tavola o per calmarsi</span></label></div><div class="regole-eta" data-regole="3-6" data-nome="3–6 anni" hidden><p class="regole-eta__t">3–6 anni</p><label class="scelta"><input type="checkbox" name="regola" value="3-6|Al massimo un’ora al giorno, sempre con un adulto" checked><span>Al massimo un’ora al giorno, sempre con un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="3-6|Cosa guardare lo decidiamo prima, insieme" checked><span>Cosa guardare lo decidiamo prima, insieme</span></label></div><div class="regole-eta" data-regole="6-10" data-nome="6–10 anni" hidden><p class="regole-eta__t">6–10 anni</p><label class="scelta"><input type="checkbox" name="regola" value="6-10|Si usa il dispositivo di casa, non uno personale" checked><span>Si usa il dispositivo di casa, non uno personale</span></label><label class="scelta"><input type="checkbox" name="regola" value="6-10|Prima di una nuova app o di un gioco si chiede a un adulto" checked><span>Prima di una nuova app o di un gioco si chiede a un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="6-10|I dispositivi restano nelle stanze comuni" checked><span>I dispositivi restano nelle stanze comuni</span></label></div><div class="regole-eta" data-regole="11-13" data-nome="11–13 anni" hidden><p class="regole-eta__t">11–13 anni</p><label class="scelta"><input type="checkbox" name="regola" value="11-13|Lo smartphone personale arriva dopo i 13 anni" checked><span>Lo smartphone personale arriva dopo i 13 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Niente social e WhatsApp in autonomia prima dei 14 anni" checked><span>Niente social e WhatsApp in autonomia prima dei 14 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Le nuove app si scelgono insieme" checked><span>Le nuove app si scelgono insieme</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Se qualcosa online mi mette a disagio, ne parlo subito" checked><span>Se qualcosa online mi mette a disagio, ne parlo subito</span></label></div><div class="regole-eta" data-regole="14" data-nome="14 anni e più" hidden><p class="regole-eta__t">14 anni e più</p><label class="scelta"><input type="checkbox" name="regola" value="14|Il profilo social è privato" checked><span>Il profilo social è privato</span></label><label class="scelta"><input type="checkbox" name="regola" value="14|Non pubblico foto di altri senza chiedere" checked><span>Non pubblico foto di altri senza chiedere</span></label><label class="scelta"><input type="checkbox" name="regola" value="14|Se qualcosa online va storto, ne parlo e nessuno si arrabbia" checked><span>Se qualcosa online va storto, ne parlo e nessuno si arrabbia</span></label></div>
+      </fieldset>
+      <fieldset>
         <legend>Il telefono resta lontano</legend>
         <p class="campo__nota">Vale per tutti, anche per i grandi.</p>
         <div class="scelte"><label class="scelta"><input type="checkbox" name="luogo" value="a tavola"><span>A tavola</span></label><label class="scelta"><input type="checkbox" name="luogo" value="in camera da letto"><span>In camera da letto</span></label><label class="scelta"><input type="checkbox" name="luogo" value="la mattina prima di scuola"><span>La mattina prima di scuola</span></label><label class="scelta"><input type="checkbox" name="luogo" value="un’ora prima di dormire"><span>Un’ora prima di dormire</span></label></div>
-        <div class="campo"><label for="altro">Un altro momento</label><input type="text" id="altro" name="altro" maxlength="90" autocomplete="off" placeholder="per esempio: in macchina"></div>
-      </fieldset>
-      <fieldset>
-        <legend>Le regole per i figli</legend>
-        <p class="campo__nota">Scegliete le età: compaiono le regole del Patto adatte.</p>
-        <div class="eta-chips"><label class="scelta"><input type="checkbox" name="eta" value="0-3"><span>0–3 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="3-6"><span>3–6 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="6-10"><span>6–10 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="11-13"><span>11–13 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="14"><span>14 anni e più</span></label></div>
-        <div class="regole-eta" data-regole="0-3" hidden><p class="regole-eta__t">0–3 anni</p><label class="scelta"><input type="checkbox" name="regola" value="Niente schermi, nemmeno a tavola o per calmarsi"><span>Niente schermi, nemmeno a tavola o per calmarsi</span></label></div><div class="regole-eta" data-regole="3-6" hidden><p class="regole-eta__t">3–6 anni</p><label class="scelta"><input type="checkbox" name="regola" value="Al massimo un’ora al giorno, sempre con un adulto"><span>Al massimo un’ora al giorno, sempre con un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="Cosa guardare lo decidiamo prima, insieme"><span>Cosa guardare lo decidiamo prima, insieme</span></label></div><div class="regole-eta" data-regole="6-10" hidden><p class="regole-eta__t">6–10 anni</p><label class="scelta"><input type="checkbox" name="regola" value="Si usa il dispositivo di casa, non uno personale"><span>Si usa il dispositivo di casa, non uno personale</span></label><label class="scelta"><input type="checkbox" name="regola" value="Prima di una nuova app o di un gioco si chiede a un adulto"><span>Prima di una nuova app o di un gioco si chiede a un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="I dispositivi restano nelle stanze comuni"><span>I dispositivi restano nelle stanze comuni</span></label></div><div class="regole-eta" data-regole="11-13" hidden><p class="regole-eta__t">11–13 anni</p><label class="scelta"><input type="checkbox" name="regola" value="Lo smartphone personale arriva dopo i 13 anni"><span>Lo smartphone personale arriva dopo i 13 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="Niente social e WhatsApp in autonomia prima dei 14 anni"><span>Niente social e WhatsApp in autonomia prima dei 14 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="Le nuove app si scelgono insieme"><span>Le nuove app si scelgono insieme</span></label><label class="scelta"><input type="checkbox" name="regola" value="Se qualcosa online mi mette a disagio, ne parlo subito"><span>Se qualcosa online mi mette a disagio, ne parlo subito</span></label></div><div class="regole-eta" data-regole="14" hidden><p class="regole-eta__t">14 anni e più</p><label class="scelta"><input type="checkbox" name="regola" value="Il profilo social è privato"><span>Il profilo social è privato</span></label><label class="scelta"><input type="checkbox" name="regola" value="Non pubblico foto di altri senza chiedere"><span>Non pubblico foto di altri senza chiedere</span></label><label class="scelta"><input type="checkbox" name="regola" value="Se qualcosa online va storto, ne parlo e nessuno si arrabbia"><span>Se qualcosa online va storto, ne parlo e nessuno si arrabbia</span></label></div>
-        <div class="campo"><label for="regola-nostra">Una regola tutta nostra</label><input type="text" id="regola-nostra" name="regola-nostra" maxlength="90" autocomplete="off" placeholder="per esempio: il sabato mattina niente schermi"></div>
       </fieldset>
       <fieldset>
         <legend>I nostri impegni</legend>
-        <div class="campo"><label for="momento">Un momento tutto nostro senza schermi</label><input type="text" id="momento" name="momento" maxlength="90" autocomplete="off" placeholder="quando e cosa facciamo"><div class="idee"><span>Idee:</span><button type="button" class="idea" data-per="momento">la cena</button><button type="button" class="idea" data-per="momento">una passeggiata la domenica</button><button type="button" class="idea" data-per="momento">un gioco da tavolo a settimana</button></div></div>
         <div class="campo"><label for="genitori">La cosa che noi genitori cambiamo per primi</label><input type="text" id="genitori" name="genitori" maxlength="90" autocomplete="off" placeholder="una cosa piccola, da domani"><div class="idee"><span>Idee:</span><button type="button" class="idea" data-per="genitori">il telefono non sta sul tavolo</button><button type="button" class="idea" data-per="genitori">non rispondo mentre mi parli</button><button type="button" class="idea" data-per="genitori">lo carico fuori dalla camera</button></div></div>
+        <div class="campo"><label for="momento">Un momento tutto nostro senza schermi</label><input type="text" id="momento" name="momento" maxlength="90" autocomplete="off" placeholder="quando e cosa facciamo"><div class="idee"><span>Idee:</span><button type="button" class="idea" data-per="momento">la cena</button><button type="button" class="idea" data-per="momento">una passeggiata la domenica</button><button type="button" class="idea" data-per="momento">un gioco da tavolo a settimana</button></div></div>
+      </fieldset>
+      <details class="altro">
+        <summary>Se volete aggiungere altro</summary>
+        <div class="altro__campi">
+        <div class="campo"><label for="altro">Un altro momento senza telefono</label><input type="text" id="altro" name="altro" maxlength="90" autocomplete="off" placeholder="per esempio: in macchina"></div>
+        <div class="campo"><label for="regola-nostra">Una regola tutta nostra</label><input type="text" id="regola-nostra" name="regola-nostra" maxlength="90" autocomplete="off" placeholder="per esempio: il sabato mattina niente schermi"></div>
         <div class="campo"><label for="conseguenza">Se qualcuno non rispetta il patto</label><input type="text" id="conseguenza" name="conseguenza" maxlength="90" autocomplete="off" placeholder="vale anche per i grandi"><div class="idee"><span>Idee:</span><button type="button" class="idea" data-per="conseguenza">ne parliamo la sera stessa</button><button type="button" class="idea" data-per="conseguenza">il giorno dopo si sta senza</button></div></div>
         <div class="campo"><label for="rivediamo">Lo rivediamo insieme</label><input type="text" id="rivediamo" name="rivediamo" maxlength="90" autocomplete="off" placeholder="per esempio: a Pasqua 2027"></div>
-      </fieldset>
+        </div>
+      </details>
+      <a class="btn vedi-foglio" href="#foglio">Vedi il foglio</a>
     </form>
-    <div class="patto__lato">
+    <div class="patto__lato" id="foglio">
       <h2 class="h-s no-print">Il vostro foglio</h2>
       <div class="btn-row no-print">
         <button type="button" class="btn btn--primary" data-stampa><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Stampa o salva in PDF</button>
         <button type="button" class="btn btn--ghost" data-condividi><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg>Condividi il testo</button>
-        <button type="button" class="link-btn" data-svuota>Ricomincia da capo</button>
       </div>
       <article class="foglio" aria-label="Anteprima del patto di famiglia" data-foglio>
         <header><h2>Il nostro patto di famiglia</h2><img src="assets/img/eta/patto.svg" alt="" width="240" height="240"></header>
         <h3>A casa nostra il telefono resta lontano</h3><ul data-f="luoghi"></ul>
-        <div data-f="blocco-regole" hidden><h3>Le regole per i figli</h3><ul data-f="regole"></ul></div>
+        <h3>Le regole per i figli</h3><div class="foglio__regole" data-f="regole"></div>
         <h3>Un momento tutto nostro senza schermi</h3><p class="riga" data-f="momento"></p>
         <h3>La cosa che noi genitori cambiamo per primi</h3><p class="riga" data-f="genitori"></p>
-        <div data-f="blocco-conseguenza" hidden><h3>Se qualcuno non rispetta il patto</h3><p class="riga" data-f="conseguenza"></p></div>
-        <div data-f="blocco-rivediamo" hidden><h3>Lo rivediamo insieme</h3><p class="riga" data-f="rivediamo"></p></div>
+        <h3>Se qualcuno non rispetta il patto</h3><p class="riga" data-f="conseguenza"></p>
+        <h3>Lo rivediamo insieme</h3><p class="riga" data-f="rivediamo"></p>
         <h3>Firme</h3><p class="firme"><span></span><span></span><span></span><span></span></p>
         <footer><img src="assets/img/logo-patti-digitali.webp" alt="Patti Digitali" width="402" height="160"><span>Patto Digitale di Malnate<br>pattidigitalimalnate.netlify.app</span></footer>
       </article>
-      <p class="campo__nota no-print">Preferite la penna? Stampate il foglio così com’è, vuoto, e compilatelo a mano.</p>
+      <p class="campo__nota no-print">Preferite la penna? Stampate il foglio anche vuoto: ci sono le righe per scrivere.</p>
+      <button type="button" class="link-btn no-print" data-svuota>Ricomincia da capo</button>
       <noscript><p>Per compilare il patto qui serve JavaScript. Potete comunque stampare la pagina e completarla a mano.</p></noscript>
     </div>
+  </div>
+  <div class="container stack dopo-patto no-print">
+    <div class="sign">
+      <div><h3>Ora firmate anche quello di Malnate</h3><p>Più famiglie aspettano insieme, più è facile per tutti.</p></div>
+      <a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+    </div>
+    <aside class="invito" data-invito hidden></aside>
   </div>
 </section>
 

@@ -302,16 +302,11 @@ html:not(.js) .nav__cta { display: none; }
   .hero__text { grid-column: 1; grid-row: 1; align-self: end; }
   .hero__partners { grid-column: 1; grid-row: 2; align-self: start; }
   .hero__grid .rete { grid-column: 2; grid-row: 1 / 3; }
-  .hero .prossima-wrap { grid-column: 1 / -1; grid-row: 3; margin-top: 3.5rem; }
 }
 
-/* Su telefono la prossima serata entra sopra i loghi quando arrivano i dati: fino ad allora
-   loghi e cerchio restano nascosti, così non saltano. Dopo 3 secondi compaiono comunque. */
-@media (max-width: 59.99rem) {
-  .js .hero[data-attesa] .hero__partners,
-  .js .hero[data-attesa] ~ .section,
-  .js .hero[data-attesa] .rete { animation: attesa 3s step-end; }
-}
+/* La prossima serata entra dopo la scelta dell'età quando arrivano i dati: fino ad allora
+   il resto della home resta nascosto, così non salta. Dopo 3 secondi compare comunque. */
+.js [data-attesa] ~ .section { animation: attesa 3s step-end; }
 @keyframes attesa {
   from { visibility: hidden; }
   to { visibility: visible; }
@@ -1087,6 +1082,7 @@ html:not(.js) .nav__cta { display: none; }
 
 /* Home più corta su telefono */
 .dopo-lista { margin-top: 2rem; }
+@media (min-width: 60rem) { .solo-telefono, .corto { display: none; } }
 @media (max-width: 59.99rem) {
   .solo-computer { display: none; }
   .home .section { padding-block: 2.25rem; }
@@ -1095,15 +1091,25 @@ html:not(.js) .nav__cta { display: none; }
   .hero { padding-block: 1.75rem 2rem; }
   .home .hero__grid { gap: 1.75rem; }
   .home .btn-row .btn { min-height: 2.75rem; padding: 0.55rem 1.1rem; }
-  .hero .prossima [data-p="descrizione"],
-  .hero .prossima [data-p="calendario"] { display: none; }
-  .hero .prossima { grid-template-columns: auto 1fr; gap: 1rem; padding: 1.1rem; }
-  .hero .prossima__date { width: 4.6rem; padding: 0.6rem 0.25rem; align-self: start; }
-  .hero .prossima__day { font-size: 2rem; }
-  .hero .prossima__month { font-size: 0.875rem; }
-  .hero .prossima .btn-row, .hero .prossima .hint { grid-column: 1 / -1; }
-  .hero .prossima__body { display: contents; }
-  .hero .prossima__intro { display: grid; gap: 0.5rem; }
+  .home .hero { padding-block: 1.5rem 1.25rem; }
+  .home .hero__text { gap: 0.9rem; }
+  .home #eta { padding-block: 1.5rem; }
+  .home .hero__partners { margin-top: 1.5rem; }
+  /* Età in una riga sola, subito visibile */
+  .eta-scelta { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  .eta-scelta--altre { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .eta-tile { grid-template-columns: 1fr; align-content: start; justify-items: center; gap: 0.35rem; padding: 0.3rem 0.3rem 0.6rem; text-align: center; }
+  .eta-tile strong { font-size: 1.1rem; }
+  .eta-tile .lungo { display: none; }
+  .home .prossima [data-p="descrizione"],
+  .home .prossima [data-p="calendario"] { display: none; }
+  .home .prossima { grid-template-columns: auto 1fr; gap: 1rem; padding: 1.1rem; }
+  .home .prossima__date { width: 4.6rem; padding: 0.6rem 0.25rem; align-self: start; }
+  .home .prossima__day { font-size: 2rem; }
+  .home .prossima__month { font-size: 0.875rem; }
+  .home .prossima .btn-row, .home .prossima .hint { grid-column: 1 / -1; }
+  .home .prossima__body { display: contents; }
+  .home .prossima__intro { display: grid; gap: 0.5rem; }
   .cards-link--stretta { gap: 0; }
   .cards-link--stretta .card-link { grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; padding: 0.9rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .cards-link--stretta .card-link__icon { grid-row: 1 / 3; }
@@ -1121,12 +1127,13 @@ html:not(.js) .nav__cta { display: none; }
 .campo__nota { color: var(--ink-soft); }
 .patto [hidden] { display: none; }
 .scelte, .regole-eta:not([hidden]) { display: grid; gap: 0.6rem; }
+.eta-chips + .campo__nota { margin-top: 0.25rem; }
 .regole-eta__t { font-weight: 800; color: var(--navy); }
 .scelta { display: flex; gap: 0.8rem; align-items: center; min-height: 3rem; padding: 0.6rem 1rem; border: 1px solid #b9b2a5; border-radius: var(--r-s); background: var(--white); cursor: pointer; line-height: 1.35; }
 .scelta input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--navy); }
 .scelta:has(:checked) { border-color: var(--navy); background: var(--sky); }
 .scelta:focus-within { outline: 3px solid var(--blue-mid); outline-offset: 2px; }
-.eta-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.eta-chips { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .eta-chips .scelta { min-height: 2.75rem; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 700; color: var(--navy); }
 .campo { display: grid; gap: 0.4rem; }
 .campo label { font-weight: 700; color: var(--navy); }
@@ -1144,6 +1151,12 @@ html:not(.js) .nav__cta { display: none; }
 .foglio h3 { margin-top: 1.1rem; font: 700 1rem/1.3 var(--text); letter-spacing: 0; color: var(--orange-deep); }
 .foglio ul { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
 .foglio li { position: relative; padding-left: 1.8rem; font-weight: 600; color: var(--navy); }
+.foglio__regole { columns: 1; }
+.foglio__gruppo { break-inside: avoid; margin-top: 0.4rem; }
+.foglio__gruppo b { color: var(--ink-soft); font-size: 0.95em; }
+.foglio__gruppo ul { margin-top: 0.15rem; }
+.foglio li.vuota { border-bottom: 1.5px solid var(--navy); min-height: 1.8rem; }
+.foglio li.vuota::before { display: none; }
 .foglio li::before { content: ""; position: absolute; left: 0; top: 0.28em; width: 1rem; height: 1rem; border: 2px solid var(--navy); border-radius: 3px; }
 .foglio li.si::after { content: ""; position: absolute; left: 0.36rem; top: 0.3em; width: 0.35rem; height: 0.75rem; border: solid var(--orange-deep); border-width: 0 3px 3px 0; rotate: 40deg; }
 .riga { margin-top: 0.35rem; min-height: 1.9rem; font-weight: 600; color: var(--navy); border-bottom: 1.5px solid var(--navy); }
@@ -1155,11 +1168,57 @@ html:not(.js) .nav__cta { display: none; }
   .patto { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .patto__lato { position: sticky; top: 5.5rem; align-self: start; }
 }
-@page { margin: 14mm; }
+@page { margin: 10mm; }
 @media print {
   body:has([data-patto]) .page-head, .no-print, .patto__form, .patto__lato > noscript { display: none !important; }
   .patto, .patto__lato { display: block; position: static; }
   body:has([data-patto]) .section { padding: 0; }
   body:has([data-patto]) .container { width: 100%; }
-  .foglio { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; font-size: 13pt; border-radius: 0; }
+  /* Un foglio solo, sempre: più regole ci sono, più il testo si stringe (data-fitto lo mette patto.js). */
+  .foglio { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; font-size: 13pt; padding: 8mm 10mm; border-radius: 0; }
+  .foglio header { margin-bottom: 0; }
+  .foglio header h2 { font-size: 24pt; }
+  .foglio header img { width: 22mm; }
+  .foglio h3 { margin-top: 4.5mm; font-size: 1em; }
+  .foglio footer { margin-top: 6mm; }
+  .foglio[data-fitto] { font-size: 11pt; padding: 6mm 9mm; line-height: 1.35; }
+  .foglio[data-fitto] h3 { margin-top: 3mm; }
+  .foglio[data-fitto] .foglio__regole { columns: 2; column-gap: 8mm; }
+  .foglio[data-fitto] .firme span { height: 10mm; }
+  .foglio[data-fitto] .riga { min-height: 1.6em; }
+  .foglio[data-fitto] footer { margin-top: 4mm; }
+  .foglio[data-fitto="molto"] { font-size: 9.5pt; padding: 5mm 8mm; }
+  .foglio[data-fitto="molto"] header h2 { font-size: 20pt; }
+  .foglio[data-fitto="molto"] header img { width: 16mm; }
+  .foglio[data-fitto="molto"] h3 { margin-top: 2.5mm; }
+  .foglio[data-fitto="molto"] ul { gap: 0.8mm; }
+}
+
+/* ---------- Correzioni dopo la critica (29/12/2026) ---------- */
+.eta-head--corta .quando { font: 700 1.2rem/1.4 var(--text); color: var(--navy); }
+@media (max-width: 47.99rem) {
+  .eta-head__img { width: 6.5rem; }
+  .eta-head--corta { padding-block: 1.5rem 1.25rem; }
+  .eta-head--corta .eta-head__img { display: none; }
+  .eta-head--corta .serata-head__img { order: 1; width: 7rem; }
+}
+.invito { display: grid; gap: 1rem; padding: 1.5rem; border: 2px solid var(--orange); border-radius: var(--r-l); background: var(--white); }
+.invito[hidden] { display: none; }
+.invito h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+.invito p { margin-top: 0.4rem; color: var(--ink-soft); }
+@media (min-width: 60rem) { .invito { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding: 1.75rem 2.25rem; } }
+.dopo-patto { margin-top: 3.5rem; gap: 1.25rem; }
+#foglio { scroll-margin-top: 5.5rem; }
+.altro { border: 1px solid #b9b2a5; border-radius: var(--r-m); background: var(--white); }
+.altro summary { padding: 1rem 1.25rem; font-weight: 700; color: var(--navy); cursor: pointer; }
+.altro__campi { display: grid; gap: 1.25rem; padding: 0.25rem 1.25rem 1.5rem; }
+.link-btn { justify-self: start; }
+.vedi-foglio { display: none; }
+@media (max-width: 59.99rem) {
+  .js .vedi-foglio { display: inline-flex; position: sticky; bottom: 0.9rem; z-index: 5; justify-self: center; background: var(--navy); color: var(--white); box-shadow: 0 8px 20px -8px rgba(19, 41, 75, 0.6); }
+}
+@media (max-width: 22.49rem) {
+  .brand img { height: 2.1rem; }
+  .brand__place { font-size: 1.05rem; }
+  .brand { gap: 0.5rem; }
 }
