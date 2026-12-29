@@ -1232,3 +1232,6 @@ html:not(.js) .nav__cta { display: none; }
 .promemoria a { font-weight: 700; }
 .patto .promemoria[hidden] { display: none; }
 .primo-passo p { margin-top: 0.5rem; }
+.eta-poi { margin-top: 1.25rem; }
+.eta-poi a { font-weight: 700; }
+@media (max-width: 59.99rem) { .home .card-link { background: transparent; } }
