@@ -24,14 +24,14 @@
     });
   }
 
-  /* Le regole restano divise per età: con due figli si capisce per chi vale ognuna. */
+  /* Le regole restano divise per età: con più età in casa si capisce per chi vale ognuna. */
   function gruppi() {
     var g = [];
     form.querySelectorAll("[data-regole]:not([hidden])").forEach(function (b) {
       var voci = [].filter.call(b.querySelectorAll("input"), function (c) { return c.checked; }).map(function (c) { return c.value.split("|")[1]; });
       if (voci.length) g.push({ nome: b.getAttribute("data-nome"), voci: voci });
     });
-    if (testo("regola-nostra")) g.push({ nome: "Per tutti", voci: [testo("regola-nostra")] });
+    if (testo("regola-nostra")) g.push({ nome: "Per tutta la famiglia", voci: [testo("regola-nostra")] });
     return g;
   }
 
@@ -78,6 +78,9 @@
       r.appendChild(righe);
     }
     ["momento", "genitori", "conseguenza", "rivediamo"].forEach(function (n) { f(n).textContent = d[n]; });
+    var firmato = form.elements.firmato.checked;
+    f("firmato").className = firmato ? "si" : "";
+    document.querySelector("[data-promemoria]").hidden = firmato;
     form.querySelector("[data-nota-eta]").hidden = !eta.length;
     var voci = d.gruppi.reduce(function (n, g) { return n + g.voci.length + 1; }, d.luoghi.length);
     if (voci > 6) foglio.setAttribute("data-fitto", voci > 16 ? "molto" : "");
@@ -88,7 +91,7 @@
     var s = JSON.parse(localStorage.getItem(CHIAVE) || "null");
     if (s) {
       Object.keys(s.testi).forEach(function (n) { if (form.elements[n]) form.elements[n].value = s.testi[n]; });
-      form.querySelectorAll('[type="checkbox"]').forEach(function (c) { c.checked = s.spunte.indexOf(c.name + "|" + c.value) >= 0; });
+      [].filter.call(form.elements, function (c) { return c.type === "checkbox"; }).forEach(function (c) { c.checked = s.spunte.indexOf(c.name + "|" + c.value) >= 0; });
     }
   } catch (err) { /* dati illeggibili: si parte da zero */ }
   var daLink = new URLSearchParams(location.search).get("eta");
@@ -98,6 +101,8 @@
   if (["altro", "regola-nostra", "conseguenza", "rivediamo"].some(testo)) form.querySelector("details").open = true;
 
   form.addEventListener("input", function () { aggiorna(); salva(); });
+  /* La spunta "già firmato" sta sopra il modulo: gli appartiene con l'attributo form. */
+  form.elements.firmato.addEventListener("change", function () { aggiorna(); salva(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   form.addEventListener("click", function (e) {
     var b = e.target.closest("[data-per]");
@@ -137,7 +142,8 @@
     riga("La cosa che noi genitori cambiamo per primi", d.genitori);
     riga("Se qualcuno non rispetta il patto", d.conseguenza);
     riga("Lo rivediamo insieme", d.rivediamo);
-    r.push("", "Fate il vostro: https://pattidigitalimalnate.netlify.app/patto-di-famiglia");
+    r.push("", "Prima firmate il Patto di Malnate: https://pattidigitali.it/malnate/");
+    r.push("Poi fate il vostro: https://pattidigitalimalnate.netlify.app/patto-di-famiglia");
     var t = r.join("\n");
     var whatsapp = function () { window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
     if (navigator.share) navigator.share({ text: t }).catch(function (err) { if (err.name !== "AbortError") whatsapp(); });

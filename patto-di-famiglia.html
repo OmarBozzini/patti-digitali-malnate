@@ -44,7 +44,7 @@
   <div class="container eta-head__grid">
     <div class="eta-head__text">
       <h1>Il nostro patto di famiglia</h1>
-      <p class="lead">Scegliete insieme poche regole e firmatele tutti, adulti compresi. Poi stampate il foglio e appendetelo in casa.</p>
+      <p class="lead">Dopo il Patto di Malnate, scegliete insieme le vostre regole e firmatele tutti, adulti compresi. Poi stampate il foglio e appendetelo in casa.</p>
       <p class="riservato">Quello che scrivete resta solo su questo telefono o computer: noi non lo vediamo.</p>
     </div>
     <div class="eta-head__img"><img src="assets/img/eta/patto.svg" alt="" width="240" height="240"></div>
@@ -52,10 +52,18 @@
 </section>
 
 <section class="section section--tight">
+  <div class="container no-print">
+    <div class="sign primo-passo">
+      <div><h2>Prima firmate il Patto di Malnate</h2><p>È il passo più importante: insieme alle altre famiglie, anche le regole di casa diventano più facili. Ci vuole un minuto.</p>
+        <label class="scelta"><input type="checkbox" name="firmato" value="si" form="patto-form"><span>L’abbiamo già firmato</span></label></div>
+      <a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+    </div>
+    <h2 class="poi">Poi compilate il vostro</h2>
+  </div>
   <div class="container patto" data-patto>
     <form class="patto__form" id="patto-form" autocomplete="off">
       <fieldset>
-        <legend>Quanti anni hanno i vostri figli?</legend>
+        <legend>Quanti anni hanno figlie e figli?</legend>
         <div class="eta-chips"><label class="scelta"><input type="checkbox" name="eta" value="0-3"><span>0–3 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="3-6"><span>3–6 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="6-10"><span>6–10 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="11-13"><span>11–13 anni</span></label><label class="scelta"><input type="checkbox" name="eta" value="14"><span>14 anni e più</span></label></div>
         <p class="campo__nota" data-nota-eta hidden>Le regole del Patto per queste età sono già sul foglio. Togliete quelle che non vi servono.</p>
         <div class="regole-eta" data-regole="0-3" data-nome="0–3 anni" hidden><p class="regole-eta__t">0–3 anni</p><label class="scelta"><input type="checkbox" name="regola" value="0-3|Niente schermi, nemmeno a tavola o per calmarsi" checked><span>Niente schermi, nemmeno a tavola o per calmarsi</span></label></div><div class="regole-eta" data-regole="3-6" data-nome="3–6 anni" hidden><p class="regole-eta__t">3–6 anni</p><label class="scelta"><input type="checkbox" name="regola" value="3-6|Al massimo un’ora al giorno, sempre con un adulto" checked><span>Al massimo un’ora al giorno, sempre con un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="3-6|Cosa guardare lo decidiamo prima, insieme" checked><span>Cosa guardare lo decidiamo prima, insieme</span></label></div><div class="regole-eta" data-regole="6-10" data-nome="6–10 anni" hidden><p class="regole-eta__t">6–10 anni</p><label class="scelta"><input type="checkbox" name="regola" value="6-10|Si usa il dispositivo di casa, non uno personale" checked><span>Si usa il dispositivo di casa, non uno personale</span></label><label class="scelta"><input type="checkbox" name="regola" value="6-10|Prima di una nuova app o di un gioco si chiede a un adulto" checked><span>Prima di una nuova app o di un gioco si chiede a un adulto</span></label><label class="scelta"><input type="checkbox" name="regola" value="6-10|I dispositivi restano nelle stanze comuni" checked><span>I dispositivi restano nelle stanze comuni</span></label></div><div class="regole-eta" data-regole="11-13" data-nome="11–13 anni" hidden><p class="regole-eta__t">11–13 anni</p><label class="scelta"><input type="checkbox" name="regola" value="11-13|Lo smartphone personale arriva dopo i 13 anni" checked><span>Lo smartphone personale arriva dopo i 13 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Niente social e WhatsApp in autonomia prima dei 14 anni" checked><span>Niente social e WhatsApp in autonomia prima dei 14 anni</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Le nuove app si scelgono insieme" checked><span>Le nuove app si scelgono insieme</span></label><label class="scelta"><input type="checkbox" name="regola" value="11-13|Se qualcosa online mi mette a disagio, ne parlo subito" checked><span>Se qualcosa online mi mette a disagio, ne parlo subito</span></label></div><div class="regole-eta" data-regole="14" data-nome="14 anni e più" hidden><p class="regole-eta__t">14 anni e più</p><label class="scelta"><input type="checkbox" name="regola" value="14|Il profilo social è privato" checked><span>Il profilo social è privato</span></label><label class="scelta"><input type="checkbox" name="regola" value="14|Non pubblico foto di altri senza chiedere" checked><span>Non pubblico foto di altri senza chiedere</span></label><label class="scelta"><input type="checkbox" name="regola" value="14|Se qualcosa online va storto, ne parlo e nessuno si arrabbia" checked><span>Se qualcosa online va storto, ne parlo e nessuno si arrabbia</span></label></div>
@@ -83,14 +91,16 @@
     </form>
     <div class="patto__lato" id="foglio">
       <h2 class="h-s no-print">Il vostro foglio</h2>
+      <p class="promemoria no-print" data-promemoria>Non avete ancora firmato il Patto di Malnate? <a href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firmatelo prima di stampare</a>.</p>
       <div class="btn-row no-print">
         <button type="button" class="btn btn--primary" data-stampa><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Stampa o salva in PDF</button>
         <button type="button" class="btn btn--ghost" data-condividi><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg>Condividi il testo</button>
       </div>
       <article class="foglio" aria-label="Anteprima del patto di famiglia" data-foglio>
         <header><h2>Il nostro patto di famiglia</h2><img src="assets/img/eta/patto.svg" alt="" width="240" height="240"></header>
+        <ul class="foglio__firma"><li data-f="firmato">Abbiamo firmato il Patto Digitale di Malnate</li></ul>
         <h3>A casa nostra il telefono resta lontano</h3><ul data-f="luoghi"></ul>
-        <h3>Le regole per i figli</h3><div class="foglio__regole" data-f="regole"></div>
+        <h3>Le regole per figlie e figli</h3><div class="foglio__regole" data-f="regole"></div>
         <h3>Un momento tutto nostro senza schermi</h3><p class="riga" data-f="momento"></p>
         <h3>La cosa che noi genitori cambiamo per primi</h3><p class="riga" data-f="genitori"></p>
         <h3>Se qualcuno non rispetta il patto</h3><p class="riga" data-f="conseguenza"></p>
@@ -104,11 +114,10 @@
     </div>
   </div>
   <div class="container stack dopo-patto no-print">
-    <div class="sign">
-      <div><h3>Ora firmate anche quello di Malnate</h3><p>Più famiglie aspettano insieme, più è facile per tutti.</p></div>
-      <a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-    </div>
-    <aside class="invito" data-invito hidden></aside>
+    <aside class="invito">
+      <div><h2>Parliamone di persona</h2><p>Una serata al mese per genitori, il mercoledì alle 20:30. Temi e date sono nel calendario.</p></div>
+      <a class="btn btn--ghost" href="calendario.html">Vedi il calendario</a>
+    </aside>
   </div>
 </section>
 
