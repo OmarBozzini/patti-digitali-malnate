@@ -10,6 +10,8 @@ Sito statico (HTML, CSS e un po' di JavaScript), senza strumenti di build. Pensa
 | --- | --- |
 | `index.html` | Home |
 | `il-patto.html` | Le regole, età per età |
+| `eta-0-3.html`, `eta-3-6.html`, `eta-6-10.html`, `eta-11-13.html`, `eta-14.html` | Una pagina per età: regola, perché, tre cose da fare a casa |
+| `patto-di-famiglia.html` | Patto di famiglia da compilare e stampare |
 | `calendario.html` | Incontri mese per mese |
 | `materiali.html` | Guide, manifesti, libri, siti utili, 5 passi verso il primo smartphone |
 | `newsletter.html` | Iscrizione e archivio dei numeri |
@@ -23,6 +25,10 @@ Intestazione e piè di pagina sono scritti in ogni pagina: se cambi un link del 
 
 - **Calendario**: modifica `data/eventi.json`. Per aggiungere una data scrivi `"data": "2027-01-20"` e `"ora": "20:30"`; per il luogo, `"luogo"`. Gli stati possibili sono `Da organizzare`, `In preparazione`, `Confermato`, `Svolto`. Il primo incontro non ancora svolto compare come "Prossimo".
 - **Pagina di una serata**: copia `serata-gennaio-2027.html` in `serata-mese-anno.html`, cambia `data-serata` e i testi, e in `data/eventi.json` scrivi `"pagina"`. Fino al giorno della serata la pagina mostra il programma e l’iscrizione; dal giorno dopo mostra le sezioni del “dopo” (Com’è andata, Cosa è emerso, Risultati del sondaggio, Materiali), ma solo quelle da cui hai tolto `data-vuota`. Anteprima del “dopo”: aggiungi `?anteprima=dopo` all’indirizzo. I PDF dei materiali vanno in `assets/serate/AAAA-MM/`. Immagine in testata: il disegno della copertina Eventbrite ritagliato, in `assets/img/serate/AAAA-MM-*.webp`; la copertina intera (1200×600, `.jpg`) è l’anteprima per WhatsApp e social (`og:image`). Sondaggi: solo numeri complessivi. L’archivio (Materiali › Dalle nostre serate, link “Archivio delle serate” nel piè di pagina) si riempie da solo con le serate `Svolto` che hanno una pagina; a fine anno sposta le serate svolte nella lista `archivio` di `data/eventi.json` invece di cancellarle.
+- **Pagine per età**: i testi stanno in ogni `eta-*.html`. Le regole proposte nel patto di famiglia stanno in `patto-di-famiglia.html` (blocchi `data-regole`): se cambia una regola, cambiala in `il-patto.html`, nella pagina dell’età e lì. La nota sulla legge in `eta-14.html` è aggiornata a dicembre 2026: ricontrollala ogni tanto.
+- **Patto di famiglia**: niente viene inviato o salvato online; i dati restano nella scheda del browser (`sessionStorage`) e spariscono quando si chiude.
+- **Salva in calendario**: ogni serata con data ha un file `data/serata-AAAA-MM-GG.ics` (orari in UTC), indicato in `calendario` in `data/eventi.json`. Se cambiano data, ora o luogo vanno cambiati lì, in `eventi.json` e nella pagina della serata (anche nel blocco `application/ld+json`).
+- **Nuova pagina**: aggiungila anche in `sitemap.xml`.
 - **Newsletter**: aggiungi i numeri in `data/newsletter.json`. L’iscrizione passa dal modulo Brevo (double opt-in): il link è in `newsletter.html`, nel pulsante “Iscriviti alla newsletter” e nel piè di pagina.
 - **Testi e link**: direttamente nei file `.html`.
 - **Colori e caratteri**: in cima a `assets/css/style.css` (variabili `--navy`, `--orange`, ...).

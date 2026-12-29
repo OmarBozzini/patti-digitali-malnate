@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Patti Digitali Malnate//Serate//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:serata-2027-01-20@pattidigitalimalnate.netlify.app
+DTSTAMP:20261229T120000Z
+DTSTART:20270120T193000Z
+DTEND:20270120T210000Z
+SUMMARY:Prima noi: l’esempio degli adulti
+LOCATION:Sala Consiliare\, via Arnaldo de Mohr 1\, Malnate (VA)
+DESCRIPTION:Serata per genitori del Patto Digitale di Malnate.
+  Iscrizione: https://www.eventbrite.it/e/2005226054107
+URL:https://pattidigitalimalnate.netlify.app/serata-gennaio-2027
+END:VEVENT
+END:VCALENDAR

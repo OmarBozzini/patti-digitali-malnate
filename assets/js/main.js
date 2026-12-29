@@ -30,6 +30,7 @@
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.3A8 8 0 1 1 21 12z"/>',
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
@@ -95,6 +96,8 @@
   /* ----- Calendario compatto (home) ----- */
   function renderAgenda(root, incontri) {
     root.textContent = "";
+    var max = parseInt(root.getAttribute("data-max"), 10);
+    if (max) incontri = incontri.filter(function (e) { return e.stato !== "Svolto" && !(e.data && e.data < oggi()); }).slice(0, max);
     incontri.forEach(function (e) {
       var li = el("li", "agenda__row" + (e.stato === "Svolto" ? " is-done" : ""));
       var month = el("span", "agenda__month", e.mese);
@@ -112,6 +115,29 @@
       li.appendChild(el("span", "agenda__format", e.formato));
       root.appendChild(li);
     });
+  }
+
+  /* ----- "Manda su WhatsApp" e "Salva in calendario" ----- */
+  function azioni(e) {
+    var p = el("p", "azioni");
+    var link = e.pagina ? "https://pattidigitalimalnate.netlify.app/" + e.pagina.replace(/\.html$/, "") : e.iscrizione;
+    var t = "“" + e.titolo + "”: " + formatDate(e.data, e.ora) + (e.luogo ? ", " + e.luogo : "") + "." +
+      (e.gratuito ? " Ingresso gratuito." : "") + (link ? " Programma e iscrizione: " + link : "");
+    var w = el("a");
+    w.href = "https://wa.me/?text=" + encodeURIComponent(t);
+    w.target = "_blank";
+    w.rel = "noopener";
+    w.appendChild(icon("chat", true));
+    w.appendChild(document.createTextNode("Manda su WhatsApp"));
+    p.appendChild(w);
+    if (e.calendario) {
+      var c = el("a");
+      c.href = e.calendario;
+      c.appendChild(icon("calendar", true));
+      c.appendChild(document.createTextNode("Salva in calendario"));
+      p.appendChild(c);
+    }
+    return p;
   }
 
   /* ----- Calendario completo ----- */
@@ -187,6 +213,7 @@
         actions.appendChild(b);
       });
       if (actions.childNodes.length) card.appendChild(actions);
+      if (e.data && !done && e.data >= oggi()) card.appendChild(azioni(e));
 
       li.appendChild(card);
       root.appendChild(li);

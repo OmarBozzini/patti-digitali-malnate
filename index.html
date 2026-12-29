@@ -6,6 +6,8 @@
 <title>Patti Digitali Malnate: crescere insieme nel digitale</title>
 <meta name="description" content="Il Patto Digitale di Malnate unisce famiglie, scuole, Comune, parrocchie e società sportive attorno a poche regole condivise per un uso consapevole di smartphone e schermi.">
 <meta name="theme-color" content="#13294b">
+<link rel="canonical" href="https://pattidigitalimalnate.netlify.app/">
+<meta property="og:url" content="https://pattidigitalimalnate.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Patti Digitali Malnate">
@@ -36,7 +38,7 @@
     </nav>
   </div>
 </header>
-<main id="contenuto">
+<main id="contenuto" class="home">
 
 <section class="hero" data-attesa>
   <div class="container hero__grid">
@@ -45,7 +47,6 @@
       <p class="lead">Il Patto Digitale unisce famiglie, scuole, parrocchie e società sportive di Malnate attorno a poche regole condivise, per un uso sano e consapevole della tecnologia da parte di bambini e ragazzi.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-        <a class="btn btn--ghost" href="newsletter.html">Iscriviti alla newsletter</a>
         <a class="btn btn--ghost" href="onboarding.html">Scopri come entrare</a>
       </div>
     </div>
@@ -53,17 +54,17 @@
     <article class="prossima">
       <div class="prossima__date" aria-hidden="true"><span class="prossima__wday" data-p="wday"></span><span class="prossima__day" data-p="day"></span><span class="prossima__month" data-p="month"></span></div>
       <div class="prossima__body">
-        <p class="prossima__kicker">Prossima serata</p>
+        <div class="prossima__intro"><p class="prossima__kicker">Prossima serata</p>
         <h2 id="prossima-titolo" data-p="titolo"></h2>
         <ul class="meta">
           <li><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-p="quando"></span></li>
           <li data-p-row="luogo"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-p="luogo"></span></li>
-        </ul>
+        </ul></div>
         <p data-p="descrizione"></p>
         <div class="btn-row">
           <a class="btn btn--primary" data-p="iscrizione" href="calendario.html" target="_blank" rel="noopener">Iscriviti</a>
-          <a class="btn btn--ghost" data-p="pagina" href="calendario.html">Programma della serata</a>
-          <a class="btn btn--ghost" href="calendario.html">Tutto il calendario</a>
+          <a class="btn btn--ghost" data-p="pagina" href="calendario.html">Programma</a>
+          <a class="btn btn--ghost" data-p="calendario" href="calendario.html">Tutto il calendario</a>
         </div>
         <p class="hint" data-p="nota"></p>
       </div>
@@ -74,7 +75,7 @@
       <img src="assets/img/logo-patto-educativo.webp" alt="Patto Educativo di Comunità di Malnate" width="229" height="140">
       <span>Con il Comune di Malnate e il Patto Educativo di Comunità</span>
     </div>
-    <div class="rete" role="group" aria-label="Famiglie, scuole, parrocchie, società sportive e Comune firmano le stesse regole">
+    <div class="rete solo-computer" role="group" aria-label="Famiglie, scuole, parrocchie, società sportive e Comune firmano le stesse regole">
   <svg class="rete__svg" viewBox="0 0 100 100" aria-hidden="true">
     <circle cx="50" cy="50" r="46" fill="none" stroke="#fce7d3" stroke-width="7"/>
     <circle cx="50" cy="50" r="35.4" fill="none" stroke="#f4b27a" stroke-width="0.6"/>
@@ -87,113 +88,54 @@
   </div>
 </section>
 
-<section class="band">
+<section class="section section--sky" id="eta">
   <div class="container">
-    <blockquote class="band__quote">Famiglie, scuole, Comune, parrocchie e società sportive hanno firmato <strong>le stesse regole</strong>: così i ragazzi trovano lo stesso messaggio a casa, a scuola e nello sport, e <strong>nessun genitore è solo a dire di no</strong>.</blockquote>
+    <div class="section__head">
+      <h2>Quanti anni ha tuo figlio?</h2>
+      <p class="lead">Scegli l’età: trovi la regola del Patto, il perché e tre cose da fare a casa.</p>
+    </div>
+    <ul class="eta-scelta"><li><a class="eta-tile" href="eta-0-3.html"><span class="eta-tile__img"><img src="assets/img/eta/0-3.svg" alt="" width="240" height="240"></span><span class="eta-tile__txt"><strong>0–3 anni</strong><span>Zero schermi</span></span></a></li><li><a class="eta-tile" href="eta-3-6.html"><span class="eta-tile__img"><img src="assets/img/eta/3-6.svg" alt="" width="240" height="240"></span><span class="eta-tile__txt"><strong>3–6 anni</strong><span>Un’ora al massimo, insieme</span></span></a></li><li><a class="eta-tile" href="eta-6-10.html"><span class="eta-tile__img"><img src="assets/img/eta/6-10.svg" alt="" width="240" height="240"></span><span class="eta-tile__txt"><strong>6–10 anni</strong><span>Niente smartphone personale</span></span></a></li><li><a class="eta-tile" href="eta-11-13.html"><span class="eta-tile__img"><img src="assets/img/eta/11-13.svg" alt="" width="240" height="240"></span><span class="eta-tile__txt"><strong>11–13 anni</strong><span>Il primo smartphone, dopo i 13</span></span></a></li><li><a class="eta-tile" href="eta-14.html"><span class="eta-tile__img"><img src="assets/img/eta/14.svg" alt="" width="240" height="240"></span><span class="eta-tile__txt"><strong>14 anni e più</strong><span>Più autonomia, regole che restano</span></span></a></li></ul>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tight">
   <div class="container">
-    <div class="section__head">
-      <h2>Le regole chiave, età per età</h2>
-      <p class="lead">In linea con le indicazioni dell’OMS e con la normativa sulla privacy (GDPR).</p>
+    <div class="join join--patto">
+      <img src="assets/img/eta/patto.svg" alt="" width="240" height="240">
+      <div><h2>Il vostro patto di famiglia</h2><p>Scegliete insieme poche regole, adulti compresi. Si compila qui, si stampa e si appende in casa.</p></div>
+      <a class="btn btn--primary" href="patto-di-famiglia.html">Compila il patto</a>
     </div>
-    <ol class="eta" aria-label="Le regole, dall’infanzia all’adolescenza"><li class="eta__item" style="--c:#ee7d1b;--c-text:#b8560a">
-  <span class="eta__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M3 3l18 18"/></svg></span>
-  <div>
-    <h3 class="eta__age">0–3 anni</h3>
-    <p class="eta__text"><strong>Zero schermi.</strong></p>
-  </div>
-</li><li class="eta__item" style="--c:#f29b4b;--c-text:#b8560a">
-  <span class="eta__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-  <div>
-    <h3 class="eta__age">3–6 anni</h3>
-    <p class="eta__text"><strong>Al massimo un’ora al giorno,</strong> sempre con un adulto.</p>
-  </div>
-</li><li class="eta__item" style="--c:#3e95d1;--c-text:#1f6ba8">
-  <span class="eta__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M3 3l18 18"/></svg></span>
-  <div>
-    <h3 class="eta__age">Primaria</h3>
-    <p class="eta__text"><strong>Niente smartphone</strong> personale connesso, fino ai 13 anni.</p>
-  </div>
-</li><li class="eta__item" style="--c:#2366a8;--c-text:#1f6ba8">
-  <span class="eta__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/><path d="m9.5 10 2 2 3.5-3.5"/></svg></span>
-  <div>
-    <h3 class="eta__age">13 anni</h3>
-    <p class="eta__text"><strong>Il primo smartphone,</strong> con un patto in famiglia.</p>
-  </div>
-</li><li class="eta__item" style="--c:#13294b;--c-text:#13294b">
-  <span class="eta__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.3A8 8 0 1 1 21 12z"/></svg></span>
-  <div>
-    <h3 class="eta__age">14+ anni</h3>
-    <p class="eta__text"><strong>Social e WhatsApp in autonomia,</strong> come prevede il nostro Patto.</p>
-  </div>
-</li></ol>
-    <div class="notes">
-  <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/><path d="M3 3l18 18"/></svg><span><strong>Feste e recite:</strong> godersele senza fotografare tutto e senza pubblicare le foto dei bambini.</span></p>
-  <p class="note note--sky"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><span><strong>Gli schermi non servono a calmare</strong> né a riempire ogni tempo vuoto.</span></p>
-</div>
-    <p style="margin-top:2rem"><a class="btn btn--ghost" href="il-patto.html">Tutto il Patto in breve</a></p>
   </div>
 </section>
 
 <section class="section section--white">
   <div class="container">
-    <div class="section__head"><h2>Perché aderire</h2></div>
+    <div class="section__head"><h2>Le stesse regole, ovunque</h2><p class="lead">Famiglie, scuole, Comune, parrocchie e società sportive hanno firmato lo stesso Patto: così nessun genitore è solo a dire di no.</p></div>
     <ul class="reasons">
       <li class="reason"><span class="reason__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Non sei solo</h3><p>Se aspettiamo tutti insieme, nessun bambino resta escluso.</p></div></li>
       <li class="reason"><span class="reason__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Regole coerenti</h3><p>Gli stessi messaggi a casa, a scuola, in oratorio e allo sport.</p></div></li>
       <li class="reason"><span class="reason__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h3>Più vita reale</h3><p>Gioco, sport, amici, sonno. E anche un po’ di sana noia.</p></div></li>
     </ul>
-  </div>
-</section>
-
-<section class="section" id="partecipa">
-  <div class="container">
-    <div class="section__head"><h2>Come partecipare</h2></div>
-    <div class="steps">
-      <div class="step">
-        <div class="step__title"><span class="step__n" aria-hidden="true">1</span><h3>Firma il Patto</h3></div>
-        <div class="sign">
-          <div>
-            <h3>Firma su pattidigitali.it/malnate</h3>
-            <p>Più famiglie aderiscono, più la rete è forte. Ci vuole un minuto.</p>
-          </div>
-          <a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step__title"><span class="step__n" aria-hidden="true">2</span><h3>Scopri come entrare</h3></div>
-        <div class="sign">
-          <div>
-            <h3>Informarti o dare una mano</h3>
-            <p>Due strade, un primo passo semplice. Ti mostriamo il percorso, passo dopo passo.</p>
-          </div>
-          <a class="btn btn--primary" href="onboarding.html">Vedi il percorso</a>
-        </div>
-        <p class="hint">Puoi cambiare strada quando vuoi.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--sky">
-  <div class="container">
-    <div class="section__head">
-      <h2>Gli incontri, mese per mese</h2>
-      <p class="lead">Una serata al mese per genitori, il mercoledì alle 20:30.</p>
-    </div>
-    <ol class="agenda" data-agenda aria-live="polite"><li class="agenda__row"><span class="agenda__title">Carico il calendario…</span></li></ol>
-<noscript><p>Per vedere il calendario serve JavaScript. In alternativa scrivici e ti rispondiamo.</p></noscript>
-    <p style="margin-top:1.75rem"><a class="btn btn--primary" href="calendario.html">Apri il calendario</a></p>
+    <div class="btn-row dopo-lista"><a class="btn btn--primary" href="https://pattidigitali.it/malnate/" target="_blank" rel="noopener">Firma il Patto<svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a class="btn btn--ghost" href="il-patto.html">Leggi il Patto in breve</a></div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    <div class="section__head">
+      <h2>I prossimi incontri</h2>
+      <p class="lead">Una serata al mese per genitori, il mercoledì alle 20:30.</p>
+    </div>
+    <ol class="agenda" data-agenda data-max="3" aria-live="polite"><li class="agenda__row"><span class="agenda__title">Carico il calendario…</span></li></ol>
+<noscript><p>Per vedere il calendario serve JavaScript. In alternativa scrivici e ti rispondiamo.</p></noscript>
+    <p style="margin-top:1.75rem"><a class="btn btn--ghost" href="calendario.html">Tutto il calendario</a></p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
     <div class="section__head"><h2>Scopri di più</h2></div>
-    <div class="cards-link">
+    <div class="cards-link cards-link--stretta">
       <a class="card-link" href="materiali.html"><span class="card-link__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><h3>Materiali per le famiglie</h3><p>Guide, manifesti, libri e i 5 passi verso il primo smartphone.</p><span class="card-link__go">Vai ai materiali <svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="card-link" href="newsletter.html#archivio"><span class="card-link__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><h3>Newsletter</h3><p>I numeri usciti, da leggere online, e l’iscrizione.</p><span class="card-link__go">Leggi la newsletter <svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="card-link" href="chi-siamo.html"><span class="card-link__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Chi siamo</h3><p>La nostra strada, il sondaggio tra i genitori e i contatti.</p><span class="card-link__go">Leggi <svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -217,7 +159,7 @@
       </div>
       <div>
         <h2>Nel sito</h2>
-        <ul><li><a href="index.html">Home</a></li><li><a href="il-patto.html">Il Patto</a></li><li><a href="onboarding.html">Come entrare</a></li><li><a href="calendario.html">Calendario</a></li><li><a href="materiali.html">Materiali</a></li><li><a href="materiali.html#serate">Archivio delle serate</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="chi-siamo.html">Chi siamo</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="il-patto.html">Il Patto</a></li><li><a href="index.html#eta">Regole età per età</a></li><li><a href="patto-di-famiglia.html">Patto di famiglia</a></li><li><a href="onboarding.html">Come entrare</a></li><li><a href="calendario.html">Calendario</a></li><li><a href="materiali.html">Materiali</a></li><li><a href="materiali.html#serate">Archivio delle serate</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="chi-siamo.html">Chi siamo</a></li></ul>
       </div>
       <div>
         <h2>Fuori dal sito</h2>
